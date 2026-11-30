@@ -7,4 +7,16 @@ import { Component } from '@angular/core';
   styleUrl: './header.scss',
   templateUrl: './header.html',
 })
-export class Header {}
+export class Header {
+
+  path = "";
+  btn_text = "Neues Produkt";
+
+  ngOnInit(){
+    this.path = "detail";
+
+    if (this.path == "detail") {
+      this.btn_text = "zurück zur Liste";
+    }
+  }
+}
