@@ -18,13 +18,13 @@
                 <td class="price">
                     @switch (true) {
                         @case (item.price > 1000000) {
-                            {{item.price/1000000}}mio
+                            {{item.price/1000000 | currency: 'EUR'}}mio
                         }
                         @case (item.price > 1000) {
-                            {{item.price/1000}}k
+                            {{item.price/1000 | currency: 'EUR'}}k
                         }
                         @default {
-                            {{item.price}}
+                            {{item.price | currency: 'EUR'}}
                         }
                     }
                 </td>
