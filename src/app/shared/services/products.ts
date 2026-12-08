@@ -1,25 +1,30 @@
-import { Service } from '@angular/core';
+import { Service, signal } from '@angular/core';
 import { Product } from '../interfaces/product';
+
 
 @Service()
 export class Products {
-    productlist: Product[] = []
+    productlist = signal<Product[]>([])
 
-    productdetail: Product = {
+    productdetail = signal<Product>({
         "name": "n/a",
         "description": "n/a",
         "specs": "n/a",
         "stock": 0,
         "price": 0
+    })
+
+    setProductDetailByName(name: string) {
+        let tmpProduct = this.productlist().find(product => product.name == name)
+        if (tmpProduct) this.productdetail.set(tmpProduct)
+
+        setTimeout(() => {
+            this.productdetail.update( product => ({...product, description:"banana"}) )
+        }, 2000);
     }
 
-setProductDetailByName(name: string){
-    let tmpProduct = this.productlist.find(product => product.name == name)
-    if(tmpProduct) this.productdetail = tmpProduct
-}
-
     constructor() {
-        this.productlist = [
+        this.productlist.set([
             {
                 "name": "Gaming Maus",
                 "description": "Eine ergonomische Gaming-Maus mit hoher Präzision und einstellbarer DPI. Ideal für FPS- und MOBA-Spiele, bietet sie eine langlebige Bauweise und komfortable Seitentasten für schnelles Reagieren.",
@@ -62,6 +67,6 @@ setProductDetailByName(name: string){
                 "stock": 150,
                 "price": 59.95
             }
-        ]
+        ])
     }
 }
