@@ -18,6 +18,16 @@ export class Products {
         this.productlist.update(list => [...list, product])
     }
 
+
+    updateProduct(originalName: string, updatedProduct: Product) {
+        this.productlist.update(list =>
+            list.map(product =>
+                product.name === originalName ? updatedProduct : product
+            )
+        )
+    }
+
+
     setProductDetailByName(name: string) {
         let tmpProduct = this.productlist().find(product => product.name == name)
         if (tmpProduct) this.productdetail.set(tmpProduct)
