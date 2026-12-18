@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Header } from './layout/header/header';
+import { Supabase } from './supabase';
 
 @Component({
   imports: [RouterOutlet,Header],
@@ -10,4 +11,6 @@ import { Header } from './layout/header/header';
 })
 export class App {
   protected readonly title = signal('product-list');
+
+  dbService = inject(Supabase)
 }
